@@ -6,123 +6,131 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 /**
- * Pantalla de bienvenida que muestra la información del proyecto
+ * Pantalla de bienvenida del proyecto 2048.
+ * Muestra título, logotipos, información de la asignatura, lista completa de estudiantes,
+ * botón para iniciar el juego y la fecha de entrega.
  */
 public class WelcomeFrame extends JFrame {
+
     public WelcomeFrame() {
         setTitle("Presentación - Proyecto Final 2048");
-        setSize(800, 600);
+        setSize(800, 650);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
-        getContentPane().setBackground(new Color(240, 240, 240));
 
-        // Panel de título
+        // ─────────────────────────────────────────────────────────────
+        // 1. Panel de título con logotipos izquierda / derecha
+        // ─────────────────────────────────────────────────────────────
         JPanel titlePanel = new JPanel();
-        titlePanel.setBackground(new Color(70, 130, 180));
-        titlePanel.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
+        titlePanel.setBackground(new Color(70, 130, 180)); // SteelBlue
+        titlePanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        titlePanel.setLayout(new BorderLayout());
 
-        JLabel titleLabel = new JLabel("UNIVERSIDAD TECNOLÓGICA DE PANAMÁ");
+        ImageIcon leftIcon  = loadIcon("/recursos/logo_left.png",  60, 60);
+        ImageIcon rightIcon = loadIcon("/recursos/logo_right.png", 60, 60);
+
+        titlePanel.add(new JLabel(leftIcon),  BorderLayout.WEST);
+
+        JLabel titleLabel = new JLabel("UNIVERSIDAD TECNOLÓGICA DE PANAMÁ", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
         titleLabel.setForeground(Color.WHITE);
-        titlePanel.add(titleLabel);
+        titlePanel.add(titleLabel, BorderLayout.CENTER);
 
+        titlePanel.add(new JLabel(rightIcon), BorderLayout.EAST);
         add(titlePanel, BorderLayout.NORTH);
 
-        // Panel principal con GridBagLayout para mejor control
-        JPanel mainPanel = new JPanel(new GridBagLayout());
+        // ─────────────────────────────────────────────────────────────
+        // 2. Panel principal con info y estudiantes (usa BoxLayout para mostrar todo)
+        // ─────────────────────────────────────────────────────────────
+        JPanel mainPanel = new JPanel();
         mainPanel.setBackground(new Color(240, 240, 240));
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.gridwidth = GridBagConstraints.REMAINDER;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.insets = new Insets(15, 50, 15, 50);
+        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
 
-        // Facultad
-        JLabel facultyLabel = new JLabel("FACULTAD DE INGENIERÍA EN SISTEMAS COMPUTACIONALES");
-        facultyLabel.setFont(new Font("Arial", Font.BOLD, 18));
-        facultyLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        mainPanel.add(facultyLabel, gbc);
+        // Añade componentes con margen uniforme
+        addCenteredLabel(mainPanel, "FACULTAD DE INGENIERÍA DE SISTEMAS COMPUTACIONALES", 18, true);
+        addCenteredLabel(mainPanel, "LICENCIATURA EN INGENIERÍA DEL SOFTWARE", 16, false);
+        addCenteredLabel(mainPanel, "Grupo: 1SF122", 16, false);
 
-        // Carrera
-        JLabel careerLabel = new JLabel("LICENCIATURA EN INGENIERÍA DEL SOFTWARE");
-        careerLabel.setFont(new Font("Arial", Font.PLAIN, 16));
-        careerLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        mainPanel.add(careerLabel, gbc);
-
-        // Grupo
-        JLabel groupLabel = new JLabel("Grupo: 1SF122");
-        groupLabel.setFont(new Font("Arial", Font.PLAIN, 16));
-        groupLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        mainPanel.add(groupLabel, gbc);
-
-        // Separador
+        // Separador visual
         JSeparator separator = new JSeparator();
+        separator.setMaximumSize(new Dimension(Integer.MAX_VALUE, 2));
         separator.setForeground(new Color(70, 130, 180));
-        gbc.insets = new Insets(30, 50, 30, 50);
-        mainPanel.add(separator, gbc);
+        separator.setAlignmentX(Component.CENTER_ALIGNMENT);
+        separator.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
+        mainPanel.add(separator);
 
-        // Título del proyecto
-        JLabel projectTitle = new JLabel("PROYECTO FINAL: JUEGO 2048");
-        projectTitle.setFont(new Font("Arial", Font.BOLD, 20));
-        projectTitle.setHorizontalAlignment(SwingConstants.CENTER);
-        mainPanel.add(projectTitle, gbc);
+        addCenteredLabel(mainPanel, "PROYECTO FINAL: JUEGO 2048", 20, true);
+        addCenteredLabel(mainPanel, "PROFESOR: Rodrigo Yángüez  ", 20, true);
+        addCenteredLabel(mainPanel, "ESTUDIANTES:", 16, true);
 
-        // Estudiantes
-        JLabel studentsTitle = new JLabel("ESTUDIANTES:");
-        studentsTitle.setFont(new Font("Arial", Font.BOLD, 16));
-        studentsTitle.setHorizontalAlignment(SwingConstants.CENTER);
-        mainPanel.add(studentsTitle, gbc);
-
-        // Lista de estudiantes
         String[] students = {
                 "1. Andrés Wu    -- 8-1027-2259",
                 "2. Jaime Wu     -- 8-1024-2485",
                 "3. Yongsheng Du -- E-8-199982",
                 "4. Michael Chen -- 8-1034-732"
         };
-
         for (String student : students) {
-            JLabel studentLabel = new JLabel(student);
-            studentLabel.setFont(new Font("Arial", Font.PLAIN, 14));
-            studentLabel.setHorizontalAlignment(SwingConstants.CENTER);
-            mainPanel.add(studentLabel, gbc);
+            addCenteredLabel(mainPanel, student, 14, false);
         }
-
-        // Profesor
-        JLabel teacherLabel = new JLabel("PROFESOR: Rodrigo Yángüez");
-        teacherLabel.setFont(new Font("Arial", Font.PLAIN, 14));
-        teacherLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        mainPanel.add(teacherLabel, gbc);
-
-        // Fecha
-        JLabel dateLabel = new JLabel("I SEMESTRE 2025");
-        dateLabel.setFont(new Font("Arial", Font.PLAIN, 14));
-        dateLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        mainPanel.add(dateLabel, gbc);
 
         add(mainPanel, BorderLayout.CENTER);
 
-        // Botón para iniciar el juego
+        // ─────────────────────────────────────────────────────────────
+        // 3. Panel inferior con botón y fecha de entrega
+        // ─────────────────────────────────────────────────────────────
+        JPanel footerPanel = new JPanel();
+        footerPanel.setBackground(new Color(240, 240, 240));
+        footerPanel.setLayout(new BoxLayout(footerPanel, BoxLayout.Y_AXIS));
+        footerPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 20, 0));
+
         JButton startButton = new JButton("INICIAR JUEGO");
         startButton.setFont(new Font("Arial", Font.BOLD, 16));
+        startButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         startButton.setBackground(new Color(70, 130, 180));
         startButton.setForeground(Color.WHITE);
         startButton.setFocusPainted(false);
-        startButton.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        startButton.setMaximumSize(new Dimension(200, 40));
+
         startButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // Abrir el juego y cerrar la presentación
                 new GameFrame().setVisible(true);
                 dispose();
             }
         });
 
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setBackground(new Color(240, 240, 240));
-        buttonPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 30, 0));
-        buttonPanel.add(startButton);
+        JLabel dateLabel = new JLabel("Fecha de entrega: 1 de agosto de 2025");
+        dateLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+        dateLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        dateLabel.setBorder(BorderFactory.createEmptyBorder(10, 0, 0, 0));
 
-        add(buttonPanel, BorderLayout.SOUTH);
+        footerPanel.add(startButton);
+        footerPanel.add(dateLabel);
+        add(footerPanel, BorderLayout.SOUTH);
+    }
+
+    /**
+     * Carga y escala un icono desde el classpath.
+     */
+    private ImageIcon loadIcon(String path, int width, int height) {
+        java.net.URL url = getClass().getResource(path);
+        if (url == null) {
+            System.err.println("[WARNING] No se encontró la imagen: " + path);
+            return new ImageIcon();
+        }
+        Image img = new ImageIcon(url).getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        return new ImageIcon(img);
+    }
+
+    /**
+     * Método de ayuda para crear y añadir etiquetas centradas con margen.
+     */
+    private void addCenteredLabel(JPanel parent, String text, int fontSize, boolean bold) {
+        JLabel label = new JLabel(text, SwingConstants.CENTER);
+        label.setFont(new Font("Arial", bold ? Font.BOLD : Font.PLAIN, fontSize));
+        label.setAlignmentX(Component.CENTER_ALIGNMENT);
+        label.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
+        parent.add(label);
     }
 }
