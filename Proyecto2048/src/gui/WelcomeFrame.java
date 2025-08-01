@@ -44,7 +44,7 @@ public class WelcomeFrame extends JFrame {
         mainPanel.add(facultyLabel, gbc);
 
         // Carrera
-        JLabel careerLabel = new JLabel("INGENIERÍA DEL SOFTWARE");
+        JLabel careerLabel = new JLabel("LICENCIATURA EN INGENIERÍA DEL SOFTWARE");
         careerLabel.setFont(new Font("Arial", Font.PLAIN, 16));
         careerLabel.setHorizontalAlignment(SwingConstants.CENTER);
         mainPanel.add(careerLabel, gbc);
